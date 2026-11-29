@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: init-dep
+  namespace: prema
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: init-dep
+  template:
+    metadata:
+      labels:
+        app: init-dep
+    spec:
+      initContainers:
+       - name: init-cont
+         image: busybox
+         command: ["sh","-c","echo my message .... && sleep 5"]
+      containers:
+       - name: init-dep
+         image: nginx
+         ports:
+          - containerPort: 80

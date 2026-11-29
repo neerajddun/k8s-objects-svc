@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mystatefulset
+  namespace: prema
+spec:
+  selector:
+    matchLabels:
+      app: web-tits
+  serviceName: myapp-svc
+  replicas: 2
+  template:
+    metadata:
+      labels:
+        app: web-tits
+    spec:
+      containers:
+        - name: web-tits
+          image: registry.k8s.io/nginx-slim:0.8
+          ports:
+            - containerPort: 80
+              name: web
+          volumeMounts:
+            - name: www
+              mountPath: /usr/share/nginx/html
+  volumeClaimTemplates:
+    - metadata:
+        name: www
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 1Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: myapp-svc
+  namespace: prema
+spec:
+  type: ClusterIP
+  selector:
+    app: web-tits
+  ports:
+    - port: 80
+      targetPort: 80

@@ -1,0 +1,24 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: deployer-role
+  namespace: prema
+rules:
+ - apiGroups: ["*"]
+   resources: ["pods","configmaps","secret"]
+   verbs: ["get","watch","list"]
+
+ - apiGroups: ["*"]
+   resources: ["deployment"]
+   verbs: ["get","watch","list"]
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: developer-role
+  namespace: prema
+rules:
+ - apiGroups: ["*"]
+   resources: ["*"]
+   verbs: ["get","watch","list"]

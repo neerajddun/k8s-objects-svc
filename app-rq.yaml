@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: app-rbac 
+  namespace: prema
+spec:
+  hard:
+    pods: 8 
+    deployment: 5
+    service: 5
