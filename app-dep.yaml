@@ -19,31 +19,30 @@ spec:
         app: app-dep
     spec:
       containers:
-       - name: app-dep
-         image: nginx:latest
-         ports:
-          - containerPort: 80
-         resources:
-           requests:
-             memory: "100Mi"
-             cpu: "120m"
-           limits:
-             memory: "120Mi"
-             cpu: "200m"
-         livenessProbe:
-           httpGet:
-             path: /
-             port: 80
-           initialDelaySeconds: 2
-           periodSeconds: 4
-         envFrom:
-          - configMapRef:
-              name: app-config
-          - secretRef:
-              name: app-secret
+        - name: app-dep
+          image: nginx:latest
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              memory: "100Mi"
+              cpu: "120m"
+            limits:
+              memory: "120Mi"
+              cpu: "200m"
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          envFrom:
+            - configMapRef:
+                name: app-config
+            - secretRef:
+                name: app-secret
 
 ---
-
 apiVersion: v1
 kind: Service
 metadata:
@@ -51,10 +50,9 @@ metadata:
   namespace: prema
 spec:
   type: ClusterIP
-  selector: 
+  selector:
     app: app-dep
   ports:
-   - targetPort: 80
-     port: 80
-     protocol: TCP
-         
+    - targetPort: 80
+      port: 80
+      protocol: TCP
