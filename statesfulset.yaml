@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: web-tits
-          image: registry.k8s.io/nginx-slim:0.8
+          image: registry.k8s.io/nginx:latest
           ports:
             - containerPort: 80
               name: web

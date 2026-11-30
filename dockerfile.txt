@@ -1,0 +1,8 @@
+FROM python:3.19
+WORKDIR /dir 
+
+COPY . . 
+
+ADD pip install dependency -B 
+
+CMD ["app.py"]
