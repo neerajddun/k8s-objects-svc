@@ -6,5 +6,5 @@ metadata:
 spec:
   hard:
     pods: "35"
-    count/deployment.apps: "15"
-    count/service.apps: "15"
+    count/deployments.apps: "15"
+    count/services: "15"
