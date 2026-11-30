@@ -8,7 +8,7 @@ spec:
 
   source:
     repoURL: https://github.com/neerajddun/k8s-objects-svc.git
-    targetRevision: HEAD
+    targetRevision: master
     path: .
 
   destination:
