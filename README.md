@@ -1,0 +1,1 @@
+i have setup the k8s cluster with deployment service ingress secret configMaps PV PVC role and role binding init container sidecar container RBAC statefulset and helm command to setup GitOps tools like argoCD to sync my cluster using git commit and push to the repository . 
